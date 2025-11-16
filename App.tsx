@@ -5,7 +5,7 @@
  * @format
  */
 
-import Us from 'flag-icons/flags/4x3/us.svg';
+import Flag from 'flag-icons/flags/4x3/es.svg';
 import { NewAppScreen } from '@react-native/new-app-screen';
 import {
   Button,
@@ -20,7 +20,7 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -33,21 +33,39 @@ function App() {
   );
 }
 
+export function useRenderTime(label: string) {
+  const start = performance.now();
+
+  useEffect(() => {
+    const end = performance.now();
+    const renderTime = end - start;
+    console.log(`${label} rendered in ${renderTime.toFixed(2)} ms`);
+  });
+}
+
+const FlagButton = ({ onPress }: { onPress: () => void }) => {
+  useRenderTime('flag');
+
+  return (
+    <Pressable onPress={onPress}>
+      <Text>
+        <Flag width={50} height={50} />
+      </Text>
+    </Pressable>
+  );
+};
+
 function AppContent() {
   const safeAreaInsets = useSafeAreaInsets();
   const [count, setCount] = useState(0);
 
   return (
     <View style={[styles.container]}>
-      <Pressable
+      <FlagButton
         onPress={() => {
           setCount(count => count + 1);
         }}
-      >
-        <Text>
-          <Us width={50} height={50} />
-        </Text>
-      </Pressable>
+      />
       <Text>Pressed: {count}</Text>
     </View>
   );
