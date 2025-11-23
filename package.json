@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@react-native/new-app-screen": "0.82.1",
+    "@zedux/react": "2.0.0-rc.10",
     "flag-icons": "^7.5.0",
     "react": "19.1.1",
     "react-native": "0.82.1",

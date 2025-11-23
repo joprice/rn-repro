@@ -5,7 +5,6 @@
  * @format
  */
 
-import Flag from './es.svg';
 //import Flag from 'flag-icons/flags/4x3/es.svg';
 import { NewAppScreen } from '@react-native/new-app-screen';
 import {
@@ -22,6 +21,63 @@ import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 import { useEffect, useState } from 'react';
+import {
+  atom,
+  injectAtomValue,
+  injectPromise,
+  injectWhy,
+  useAtomInstance,
+  useAtomState,
+  useAtomValue,
+} from '@zedux/react';
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'white',
+  },
+});
+
+const counterAtom = atom('counter', 0);
+
+const counterPromiseAtom = atom('counter-promise', () => {
+  const count = injectAtomValue(counterAtom);
+  console.log(injectWhy().map(m => m.reasons));
+  return injectPromise(
+    async c => {
+      console.log(c);
+      return null;
+    },
+    [count],
+  );
+});
+
+function AppContent() {
+  console.log('render content');
+  const safeAreaInsets = useSafeAreaInsets();
+  // const [count, setCount] = useState(0);
+  const [_count, setCount] = useAtomState(counterAtom);
+  const count = useAtomValue(counterPromiseAtom).data;
+
+  return (
+    <View
+      style={{
+        flex: 1,
+        justifyContent: 'center',
+      }}
+    >
+      <Button
+        title={`Pressed ${count}`}
+        color={'blue'}
+        onPress={() => {
+          setCount(count => count + 1);
+        }}
+      />
+    </View>
+  );
+}
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -43,42 +99,5 @@ export function useRenderTime(label: string) {
     console.log(`${label} rendered in ${renderTime.toFixed(2)} ms`);
   });
 }
-
-const FlagButton = ({ onPress }: { onPress: () => void }) => {
-  useRenderTime('flag');
-
-  return (
-    <Pressable onPress={onPress}>
-      <Text>
-        <Flag width={50} height={50} />
-      </Text>
-    </Pressable>
-  );
-};
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-  const [count, setCount] = useState(0);
-
-  return (
-    <View style={[styles.container]}>
-      <FlagButton
-        onPress={() => {
-          setCount(count => count + 1);
-        }}
-      />
-      <Text>Pressed: {count}</Text>
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'white',
-  },
-});
 
 export default App;
