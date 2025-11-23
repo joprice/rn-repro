@@ -5,7 +5,8 @@
  * @format
  */
 
-import Flag from 'flag-icons/flags/4x3/es.svg';
+import Flag from './es.svg';
+//import Flag from 'flag-icons/flags/4x3/es.svg';
 import { NewAppScreen } from '@react-native/new-app-screen';
 import {
   Button,
