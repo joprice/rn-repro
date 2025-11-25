@@ -10,7 +10,7 @@
     "test": "jest"
   },
   "dependencies": {
-    "@op-engineering/op-sqlite": "^15.1.1",
+    "@op-engineering/op-sqlite": "15.0.7",
     "@react-native/new-app-screen": "0.82.1",
     "@zedux/react": "2.0.0-rc.10",
     "flag-icons": "^7.5.0",
